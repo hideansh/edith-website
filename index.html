@@ -1,118 +1,134 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#090711">
-  <meta name="description" content="Meet EDITH — a personal Android assistant built around voice, local AI, and a distinctive Crystal interface.">
-  <title>EDITH — A personal assistant, built with intent</title>
-  <style>
-    :root{color-scheme:dark;--bg:#090711;--panel:#100d1c;--panel2:#171128;--line:rgba(201,174,255,.14);--text:#f5f0ff;--muted:#aaa0bd;--purple:#a979ff;--pink:#d39cff;--lime:#d5ff8f;--max:1160px}
-    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 78% 4%,rgba(115,65,190,.19),transparent 32rem),radial-gradient(ellipse at 5% 40%,rgba(74,45,125,.12),transparent 35rem),var(--bg);color:var(--text);font-family:Inter,"Segoe UI Variable",ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.68}
-    h1,h2,h3{font-family:"Avenir Next",Inter,"Segoe UI",sans-serif}a{color:inherit;text-decoration:none}.wrap{width:min(var(--max),calc(100% - 44px));margin:auto}.eyebrow{color:var(--pink);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;font-weight:750}.muted{color:var(--muted)}.section{padding:104px 0}.section-head{max-width:690px;margin-bottom:38px}.section-head h2{font-size:clamp(2rem,4vw,3.4rem);letter-spacing:-.055em;line-height:1.08;margin:12px 0 15px}.section-head p{color:var(--muted);margin:0;font-size:1.02rem}
-    header{position:sticky;top:0;z-index:10;background:rgba(9,7,17,.76);backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,255,255,.06)}.nav{height:76px;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:11px;font-weight:850;letter-spacing:.17em;font-size:.9rem}.brand-mark{width:32px;height:32px;border-radius:50%;background:radial-gradient(circle at 35% 28%,#fff 0 3%,#e8d6ff 8%,#b18aff 24%,#6038a5 54%,#160e2b 74%);box-shadow:0 0 22px rgba(174,124,255,.55),inset 0 0 9px rgba(255,255,255,.65)}.nav-links{display:flex;gap:25px;color:#c5bad7;font-size:.86rem}.nav-links a:hover{color:#fff}.nav-cta{border:1px solid var(--line);border-radius:999px;padding:9px 15px;font-size:.82rem;color:#e7d9ff}
-    .hero{min-height:690px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:40px;padding:76px 0 92px}.hero h1{font-size:clamp(3.4rem,8vw,6.7rem);line-height:.94;letter-spacing:-.075em;margin:19px 0 25px}.hero h1 span{background:linear-gradient(100deg,#fff 5%,#c8a4ff 55%,#9c71ef);-webkit-background-clip:text;background-clip:text;color:transparent}.hero-copy{max-width:590px;color:#b8aec9;font-size:1.08rem}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 19px;border-radius:999px;font-size:.88rem;font-weight:750;transition:.2s}.btn-primary{color:#160d24;background:linear-gradient(110deg,#e5d3ff,#a979ff);box-shadow:0 8px 35px rgba(160,104,255,.2)}.btn-secondary{border:1px solid var(--line);color:#e9e0f5}.btn:hover{transform:translateY(-2px)}.hero-note{font-size:.78rem;color:#827894;margin-top:18px}
-    .orb-stage{height:470px;display:grid;place-items:center;position:relative;isolation:isolate}.orb-stage:before,.orb-stage:after{content:"";position:absolute;border:1px solid rgba(194,157,255,.14);border-radius:50%;width:390px;height:390px;transform:rotate(-25deg) scaleY(.48)}.orb-stage:after{width:470px;height:470px;transform:rotate(55deg) scaleY(.48);border-color:rgba(194,157,255,.09)}.orb-glow{position:absolute;width:300px;height:300px;border-radius:50%;background:#8854d6;filter:blur(95px);opacity:.24}.orb{width:230px;height:230px;border-radius:50%;position:relative;background:radial-gradient(circle at 33% 25%,#fff 0 1.5%,#f1e7ff 3%,#cdaaff 10%,#9a68e7 24%,#6039a6 48%,#26143f 68%,#0c0917 80%);box-shadow:inset -22px -24px 42px rgba(0,0,0,.62),inset 12px 10px 28px rgba(255,255,255,.5),0 0 55px rgba(161,105,255,.45),0 0 130px rgba(128,75,220,.2);animation:float 6s ease-in-out infinite}.orb:before{content:"";position:absolute;inset:13px;border-radius:50%;border:1px solid rgba(255,255,255,.26);box-shadow:inset 0 0 25px rgba(255,255,255,.12)}.orb:after{content:"";position:absolute;width:45px;height:18px;left:45px;top:34px;border-radius:50%;background:rgba(255,255,255,.65);filter:blur(12px);transform:rotate(-35deg)}.orb-label{position:absolute;bottom:32px;letter-spacing:.35em;font-size:.65rem;color:#c8b4e8;text-transform:uppercase}.orbit-dot{position:absolute;width:7px;height:7px;border-radius:50%;background:#e7d5ff;box-shadow:0 0 15px #c39bff}.dot-one{top:83px;right:75px}.dot-two{bottom:105px;left:60px;width:5px;height:5px}@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-13px)}}
-    .ticker{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(255,255,255,.018)}.ticker-inner{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:19px 0;color:#c4b6da;font-size:.76rem;letter-spacing:.13em;text-transform:uppercase}.ticker b{color:var(--lime);font-weight:650}
-    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:start}.about-card{padding:30px;border:1px solid var(--line);background:linear-gradient(145deg,rgba(33,23,53,.8),rgba(14,11,24,.8));border-radius:22px}.about-card h3{margin:0 0 10px;font-size:1.2rem}.about-card p{color:var(--muted);margin:0}.principles{display:grid;gap:15px}.principle{display:flex;gap:15px;align-items:flex-start}.principle-icon{width:36px;height:36px;flex:0 0 36px;border:1px solid var(--line);border-radius:12px;display:grid;place-items:center;color:var(--pink);background:rgba(169,121,255,.08)}.principle h3{font-size:1rem;margin:0 0 3px}.principle p{margin:0;color:var(--muted);font-size:.9rem}
-    .feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.feature{border:1px solid var(--line);border-radius:19px;padding:24px;background:linear-gradient(150deg,rgba(25,18,42,.9),rgba(13,10,22,.8));min-height:205px}.feature .glyph{font-size:1.15rem;color:var(--pink);margin-bottom:22px}.feature h3{font-size:1.02rem;margin:0 0 8px}.feature p{font-size:.88rem;color:var(--muted);margin:0}
-    .use-layout{display:grid;grid-template-columns:.75fr 1.25fr;gap:55px}.steps{display:grid;gap:0}.step{display:grid;grid-template-columns:42px 1fr;gap:17px;padding:0 0 27px;position:relative}.step:not(:last-child):after{content:"";position:absolute;left:16px;top:38px;bottom:0;width:1px;background:linear-gradient(var(--purple),transparent)}.step-num{width:34px;height:34px;border-radius:50%;border:1px solid rgba(184,143,255,.4);display:grid;place-items:center;color:#d8c2ff;font-size:.8rem;background:#171027}.step h3{margin:2px 0 5px;font-size:1rem}.step p{margin:0;color:var(--muted);font-size:.9rem}
-    .log{border-left:1px solid rgba(190,151,255,.28);padding-left:25px;display:grid;gap:27px}.log-entry{position:relative}.log-entry:before{content:"";position:absolute;width:8px;height:8px;border-radius:50%;background:var(--purple);left:-30px;top:8px;box-shadow:0 0 14px rgba(169,121,255,.7)}.log-entry .tag{font-size:.68rem;letter-spacing:.14em;color:var(--lime);text-transform:uppercase}.log-entry h3{margin:4px 0 5px;font-size:1.02rem}.log-entry p{margin:0;color:var(--muted);font-size:.9rem}
-    .download-panel{border:1px solid rgba(188,147,255,.24);border-radius:26px;padding:clamp(28px,5vw,54px);background:radial-gradient(ellipse at 85% 15%,rgba(153,99,226,.2),transparent 45%),linear-gradient(135deg,#171027,#0f0b19)}.download-panel h2{font-size:clamp(2rem,4vw,3.3rem);letter-spacing:-.05em;margin:10px 0}.download-panel p{color:var(--muted);max-width:650px}.status{display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(213,255,143,.2);border-radius:99px;padding:7px 12px;color:#d9f5b4;font-size:.75rem}.status i{width:6px;height:6px;border-radius:50%;background:var(--lime);box-shadow:0 0 10px var(--lime)}
-    footer{padding:34px 0;border-top:1px solid var(--line);color:#887e9c;font-size:.78rem}.footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.footer-brand{color:#ded2ee;letter-spacing:.16em;font-weight:800}
-    @media(max-width:850px){.hero{grid-template-columns:1fr;min-height:auto;padding-top:75px;text-align:center}.hero-copy{margin:auto}.hero-actions{justify-content:center}.orb-stage{height:390px}.about-grid,.use-layout{grid-template-columns:1fr;gap:32px}.feature-grid{grid-template-columns:repeat(2,1fr)}.section{padding:78px 0}.section-head{text-align:center;margin-left:auto;margin-right:auto}}
-    @media(max-width:560px){.wrap{width:min(var(--max),calc(100% - 30px))}.nav{height:auto;min-height:66px;flex-wrap:wrap;padding:10px 0;gap:10px}.nav-links{display:flex;order:3;width:100%;overflow-x:auto;gap:20px;padding:2px 1px 8px;white-space:nowrap;scrollbar-width:none}.nav-links::-webkit-scrollbar{display:none}.nav-links a{flex:0 0 auto;font-size:.8rem}.nav-cta{font-size:.75rem;padding:8px 12px}.hero h1{font-size:3.5rem}.orb-stage{height:330px}.orb{width:185px;height:185px}.orb-stage:before{width:310px;height:310px}.orb-stage:after{width:370px;height:370px}.feature-grid{grid-template-columns:1fr}.feature{min-height:0}.ticker-inner{justify-content:center;text-align:center}.section{padding:66px 0}}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09090e">
+<meta name="description" content="EDITH is an independent Android voice-assistant project built around voice input, a local AI model, spoken replies and a custom interface.">
+<title>EDITH — Voice Assistant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#09090e;--card:#13131c;--border:#1e1e2e;--muted:#8b8ba3;--acc:#7c5cff;--blue:#3b82ff}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{background:var(--bg);color:#fff;overflow-x:hidden;font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.6}
+a{color:inherit;text-decoration:none}
+header{padding:38px 24px 70px;text-align:center;background:radial-gradient(700px 400px at 50% -10%,#7c5cff25,transparent),radial-gradient(500px 300px at 90% 30%,#3b82ff15,transparent)}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(9,9,14,.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+.nav{max-width:1080px;margin:auto;min-height:66px;padding:10px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{font-size:17px;font-weight:800;letter-spacing:1.2px;white-space:nowrap}
+.navlinks{display:flex;align-items:center;justify-content:center;gap:25px;color:#b5b5ca;font-size:13px;white-space:nowrap}
+.navlinks a{transition:color .2s}
+.navlinks a:hover,.navlinks a:focus-visible{color:#fff}
+.nav-cta{border:1px solid var(--border);border-radius:100px;padding:8px 14px;font-size:12px;font-weight:600;white-space:nowrap}
+.logo{width:76px;height:76px;border-radius:20px;background:linear-gradient(135deg,#7c5cff,#3b82ff);display:grid;place-items:center;font-weight:800;font-size:28px;letter-spacing:1px;margin:25px auto 0;box-shadow:0 0 0 1px var(--border),0 20px 50px rgba(124,92,255,.25)}
+h1{font-size:64px;font-weight:800;letter-spacing:-3px;margin:20px 0 10px}
+h1 span{background:linear-gradient(90deg,#7c5cff,#3b82ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tag{color:var(--muted);font-size:17px;max-width:640px;margin:0 auto 28px;line-height:1.7}
+.btn{padding:12px 22px;border-radius:100px;font-weight:600;font-size:14px;display:inline-flex;align-items:center;justify-content:center;margin:6px;transition:.2s;cursor:pointer;text-decoration:none}
+.btn-main{background:#fff;color:#000}
+.btn-ghost{background:var(--card);border:1px solid var(--border);color:#fff}
+.btn-main:hover,.btn-ghost:hover{transform:translateY(-2px)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:22px;transition:.2s}
+.card:hover{border-color:#34344e;transform:translateY(-2px)}
+.card h3{font-size:15px;margin-bottom:6px}
+.card p{color:var(--muted);font-size:13.5px;line-height:1.7}
+.section{padding:66px 0;scroll-margin-top:82px}
+.section h2{font-size:26px;letter-spacing:-.8px;margin-bottom:20px}
+.section-intro{color:var(--muted);font-size:14px;max-width:700px;margin:-9px 0 22px;line-height:1.75}
+.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;background:#0f0f17;border:1px solid var(--border);border-radius:14px;padding:18px;color:var(--muted);font-size:13.5px;line-height:1.9}
+.story{background:linear-gradient(145deg,#13131c,#101019);border:1px solid var(--border);border-radius:20px;padding:26px}
+.story p{color:var(--muted);font-size:14px;line-height:1.85}
+.story p+p{margin-top:14px}
+.download-box{background:linear-gradient(180deg,#15151f,#12121a);border:1px solid var(--border);border-radius:24px;padding:36px;text-align:center}
+.download-box h2{margin-bottom:8px}
+.status{display:inline-block;border:1px solid #7c5cff55;background:#7c5cff12;color:#c6baff;border-radius:100px;padding:6px 12px;font-size:12px;font-weight:600;margin-bottom:12px}
+footer{color:var(--muted);text-align:center;padding:40px 24px;font-size:12px;border-top:1px solid rgba(255,255,255,.04)}
+@media(max-width:800px){h1{font-size:48px}.grid{grid-template-columns:1fr 1fr}.nav{flex-wrap:wrap;justify-content:center;gap:12px}.navlinks{order:3;width:100%;justify-content:flex-start;overflow-x:auto;padding:5px 0 8px;gap:22px;scrollbar-width:none}.navlinks::-webkit-scrollbar{display:none}.navlinks a{flex:0 0 auto}.nav-cta{margin-left:auto}}
+@media(max-width:560px){header{padding:28px 16px 58px}.nav{padding:10px 16px;justify-content:space-between}.brand{font-size:15px}.nav-cta{font-size:11px;padding:7px 11px}.navlinks{gap:20px;font-size:12px}.wrap{padding:0 18px}.grid{grid-template-columns:1fr}.section{padding:52px 0}.section h2{font-size:24px}h1{font-size:44px}.tag{font-size:15px}.download-box{padding:28px 18px}.logo{width:68px;height:68px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+</style>
 </head>
 <body>
-<header>
-  <div class="wrap nav">
-    <a class="brand" href="#top" aria-label="EDITH home"><span class="brand-mark"></span><span>EDITH</span></a>
-    <nav class="nav-links" aria-label="Main navigation">
-      <a href="#about">About</a><a href="#features">Capabilities</a><a href="#guide">How to use</a><a href="#log">Creator's story</a><a href="#download">Download</a>
-    </nav>
-    <a class="nav-cta" href="#about">Explore the project ↗</a>
-  </div>
+<div class="topbar">
+<nav class="nav" aria-label="Main navigation">
+<a class="brand" href="#home">EDITH</a>
+<div class="navlinks">
+<a href="#about">About</a>
+<a href="#features">Features</a>
+<a href="#guide">How to Use</a>
+<a href="#story">Creator's Story</a>
+<a href="#download">Download</a>
+</div>
+<a class="nav-cta" href="#download">Coming Soon</a>
+</nav>
+</div>
+<header id="home">
+<div class="logo" aria-label="EDITH logo">E</div>
+<h1><span>EDITH</span></h1>
+<p class="tag">A personal Android voice assistant — built to make interacting with your device feel more natural.</p>
+<a href="#download" class="btn btn-main">Availability</a>
+<a href="#features" class="btn btn-ghost">Explore Features</a>
 </header>
-<main id="top">
-  <section class="wrap hero">
-    <div>
-      <div class="eyebrow">A personal Android assistant</div>
-      <h1>Meet <span>EDITH.</span></h1>
-      <p class="hero-copy">Not another chatbot in a browser. EDITH is an ongoing attempt to build a useful, voice-led assistant that lives on Android — with a local AI engine and an interface of its own.</p>
-      <div class="hero-actions"><a class="btn btn-primary" href="#about">Discover EDITH <span aria-hidden="true">&nbsp;↗</span></a><a class="btn btn-secondary" href="#log">The story behind it</a></div>
-      <p class="hero-note">An independent personal project. In active development — not a public release.</p>
-    </div>
-    <div class="orb-stage" aria-label="Abstract purple Crystal orb artwork">
-      <div class="orb-glow"></div><div class="orb"></div><span class="orbit-dot dot-one"></span><span class="orbit-dot dot-two"></span><div class="orb-label">Crystal interface · EDITH</div>
-    </div>
-  </section>
-  <div class="ticker"><div class="wrap ticker-inner"><span><b>VOICE</b> · Natural interaction</span><span><b>LOCAL AI</b> · On-device model</span><span><b>ANDROID</b> · Built for mobile</span><span><b>IN PROGRESS</b> · Always evolving</span></div></div>
 
-  <section class="section wrap" id="about">
-    <div class="section-head"><div class="eyebrow">01 / The idea</div><h2>A more personal way to interact with your phone.</h2><p>EDITH is being built to make everyday phone interactions feel more direct: speak to an assistant, get a generated response, and hear it back — without treating the experience like an ordinary messaging app.</p></div>
-    <div class="about-grid">
-      <div class="about-card"><h3>What is EDITH?</h3><p>EDITH is a custom Android assistant project combining voice input, AI-generated responses, spoken output, and Android-level integration. Its core AI uses a local Qwen-based model. The project is still being refined, so its supported actions and reliability are limited to what has actually been implemented and tested.</p></div>
-      <div class="principles">
-        <div class="principle"><div class="principle-icon">✦</div><div><h3>Built around voice</h3><p>Talk to the assistant instead of typing every request.</p></div></div>
-        <div class="principle"><div class="principle-icon">◈</div><div><h3>A local AI foundation</h3><p>EDITH uses a Qwen-based model that runs on the Android device. Voice recognition and other Android services may still rely on system or network services.</p></div></div>
-        <div class="principle"><div class="principle-icon">◎</div><div><h3>Its own identity</h3><p>The Crystal-inspired orb, purple visual language, and floating controls are designed as part of the assistant — not an afterthought.</p></div></div>
-      </div>
-    </div>
-  </section>
+<main class="wrap">
+<section id="about" class="section">
+<h2>About EDITH</h2>
+<p class="section-intro">EDITH is an independent Android assistant project combining voice input, a local AI model, spoken responses and Android integration. It is actively being developed, so its supported actions and reliability are still evolving.</p>
+<div class="grid">
+<div class="card"><h3>🎙️ Voice-first</h3><p>Speak requests using the app's voice-input flow instead of typing every message.</p></div>
+<div class="card"><h3>⚡ Local AI model</h3><p>Its Qwen-based response model runs on the Android device. Speech recognition and some Android services may still use network services.</p></div>
+<div class="card"><h3>✦ A custom identity</h3><p>A distinctive purple Crystal-inspired interface, orb design and floating controls built specifically for EDITH.</p></div>
+</div>
+</section>
 
-  <section class="section" id="features" style="background:rgba(255,255,255,.018);border-top:1px solid rgba(255,255,255,.04);border-bottom:1px solid rgba(255,255,255,.04)">
-    <div class="wrap">
-      <div class="section-head"><div class="eyebrow">02 / What it does</div><h2>Designed to be useful, not just look futuristic.</h2><p>These are the main capabilities built into the project. EDITH is still under development, and not every Android action or voice scenario is supported.</p></div>
-      <div class="feature-grid">
-        <article class="feature"><div class="glyph">◉</div><h3>Voice input</h3><p>Speak requests through Android speech recognition and send them into the assistant workflow.</p></article>
-        <article class="feature"><div class="glyph">✧</div><h3>Local AI responses</h3><p>A Qwen-based model runs on the device to interpret requests and generate responses. Response speed depends on the phone and request.</p></article>
-        <article class="feature"><div class="glyph">♫</div><h3>Spoken replies</h3><p>Text-to-speech gives EDITH a voice, so responses can be heard instead of only read.</p></article>
-        <article class="feature"><div class="glyph">◌</div><h3>Crystal interface</h3><p>A custom purple orb identity and premium interface give the assistant a distinct presence.</p></article>
-        <article class="feature"><div class="glyph">⌁</div><h3>Floating controls</h3><p>A compact movable assistant control surface includes pause, mute, and close controls.</p></article>
-        <article class="feature"><div class="glyph">▦</div><h3>Android integration</h3><p>EDITH connects with Android services, including accessibility integration for supported device interactions.</p></article>
-        <article class="feature"><div class="glyph">⌘</div><h3>Developer diagnostics</h3><p>Session and event logs help inspect assistant activity and investigate issues during development.</p></article>
-      </div>
-    </div>
-  </section>
+<section id="features" class="section">
+<h2>Features</h2>
+<p class="section-intro">A look at what is currently part of the project — not a promise that every phone function or voice command is supported.</p>
+<div class="grid">
+<div class="card"><h3>🎙️ Voice Input</h3><p>Use Android speech recognition to provide requests to the assistant.</p></div>
+<div class="card"><h3>🧠 AI Responses</h3><p>A local Qwen-based model interprets requests and generates responses. Speed depends on the device and request.</p></div>
+<div class="card"><h3>🔊 Spoken Replies</h3><p>Text-to-speech can read EDITH's generated responses aloud.</p></div>
+<div class="card"><h3>◉ Floating Controls</h3><p>A compact movable control surface provides pause, mute and close options when active.</p></div>
+<div class="card"><h3>♿ Android Integration</h3><p>Android accessibility integration supports selected interactions where the required permissions and implementation are available.</p></div>
+<div class="card"><h3>🛠️ Developer Diagnostics</h3><p>Session and event logs help inspect activity and troubleshoot issues while EDITH is being developed.</p></div>
+</div>
+</section>
 
-  <section class="section wrap" id="guide">
-    <div class="use-layout">
-      <div class="section-head"><div class="eyebrow">03 / Getting started</div><h2>Using EDITH.</h2><p>The current experience is intentionally straightforward. Availability of individual controls depends on the installed build and granted Android permissions.</p></div>
-      <div class="steps">
-        <div class="step"><div class="step-num">01</div><div><h3>Open the EDITH app</h3><p>Launch EDITH from your Android app list.</p></div></div>
-        <div class="step"><div class="step-num">02</div><div><h3>Allow the required permission</h3><p>When prompted, allow microphone access for voice input. Android may also ask for permissions when a supported feature needs them.</p></div></div>
-        <div class="step"><div class="step-num">03</div><div><h3>Give it a voice request</h3><p>Use the available voice input control and speak clearly. The request is passed to EDITH's assistant workflow.</p></div></div>
-        <div class="step"><div class="step-num">04</div><div><h3>Listen to the response</h3><p>EDITH generates a response and can read it aloud using text-to-speech.</p></div></div>
-        <div class="step"><div class="step-num">05</div><div><h3>Use the floating controls</h3><p>Where the floating interface is active, pause stops the assistant activity, mute disables voice input, and close dismisses the floating control.</p></div></div>
-      </div>
-    </div>
-  </section>
+<section id="guide" class="section">
+<h2>How to Use</h2>
+<p class="section-intro">The exact controls can vary by build. Here's the basic voice-assistant flow:</p>
+<div class="mono">
+1. Open the EDITH app on Android.<br>
+2. Grant microphone permission when Android asks.<br>
+3. Use the available voice-input control and speak your request.<br>
+4. EDITH processes the request and generates a response.<br>
+5. Listen to the reply through text-to-speech, when enabled.
+</div>
+</section>
 
-  <section class="section" id="log" style="background:rgba(255,255,255,.018);border-top:1px solid rgba(255,255,255,.04)">
-    <div class="wrap">
-      <div class="section-head"><div class="eyebrow">04 / Creator's story</div><h2>A sci-fi idea, turned into a real project.</h2><p>Created by Divyansh, EDITH began with an idea inspired by intelligent assistants in science-fiction films: an AI that could understand what you ask and interact with the technology around you. The ambition was much bigger than a chat window — an assistant that could help operate devices and handle useful tasks. EDITH is the first step toward that vision, focused on bringing useful assistant capabilities to an Android phone.</p><p style="color:var(--muted);margin:14px 0 0">Privacy was part of the idea from the beginning. Divyansh wanted the assistant to rely on on-device AI wherever practical, rather than sending every request to a remote AI service. EDITH uses a local Qwen-based model, although Android speech recognition and some system services may still use network services. The goal is to keep improving that balance while building something genuinely useful.</p></div>
-      <div class="log">
-        <article class="log-entry"><div class="tag">The starting point · Divyansh's idea</div><h3>From a science-fiction vision to EDITH</h3><p>Divyansh wanted to create an intelligent assistant inspired by the capable AI systems imagined in science-fiction films — an assistant that could understand requests, interact with devices, and help get things done. He started turning that ambition into a real Android project, beginning with the phone itself. The long-term vision is broad; the features available today are more limited and are described on this page.</p></article>
-        <article class="log-entry"><div class="tag">The foundations</div><h3>Connecting speech and Android</h3><p>Speech recognition, spoken responses, and Android integration became the first building blocks. Getting separate systems to work together reliably has been a major part of the work.</p></article>
-        <article class="log-entry"><div class="tag">The AI layer</div><h3>Bringing a local model into the project</h3><p>A Qwen-based model became the foundation for local response generation. Running AI on a phone brings real constraints — especially memory use and response time.</p></article>
-        <article class="log-entry"><div class="tag">The identity</div><h3>The Crystal interface</h3><p>The project developed its own visual direction: a purple orb, a premium dark interface, and floating controls designed around the assistant.</p></article>
-        <article class="log-entry"><div class="tag">Making it dependable</div><h3>Diagnostics and iteration</h3><p>Logs and session diagnostics help trace what happens when voice input, AI processing, or speech output doesn't behave as expected. Reliability remains an ongoing focus.</p></article>
-        <article class="log-entry"><div class="tag">Today</div><h3>Still building</h3><p>EDITH is a work in progress. The aim is to improve what already exists before presenting it as a finished public app.</p></article>
-      </div>
-    </div>
-  </section>
+<section id="story" class="section">
+<h2>Creator's Story</h2>
+<div class="story">
+<p>Created by Divyansh, EDITH started with an idea inspired by intelligent assistants in science-fiction films: an AI that could understand what you ask and interact with the technology around you. The goal was never just to build another chat window. It was to work toward an assistant that could help with useful tasks and make interacting with devices feel more natural.</p>
+<p>EDITH is the first step toward that larger vision, beginning with Android. The project uses a local Qwen-based AI model because on-device AI and privacy matter to its direction. However, Android speech recognition and some system services may still rely on network services, so EDITH is not described as completely offline.</p>
+<p>It is a personal project, built through experimentation, debugging and continuous improvement. The long-term ambition is big; the current app is still a work in progress.</p>
+</div>
+</section>
 
-  <section class="section wrap" id="download">
-    <div class="download-panel">
-      <div class="status"><i></i> Coming soon · Private project</div>
-      <h2>Download coming soon.<br>EDITH is still being built.</h2>
-      <p>EDITH is currently a personal development project. There is no public APK or download link yet. This section will be updated only when the app is ready to be shared responsibly.</p>
-      <span class="btn btn-secondary" aria-disabled="true" style="cursor:default">Private project · No download link yet</span>
-    </div>
-  </section>
+<section id="download" class="section">
+<div class="download-box">
+<div class="status">Coming soon · In development</div>
+<h2>EDITH isn't publicly available yet.</h2>
+<p style="color:var(--muted);font-size:14px;margin:8px auto 20px;max-width:600px;line-height:1.7">The app is still being tested and improved. A public Android download will be added here only when there is a release ready to share. There is no APK or Windows version available from this page right now.</p>
+<span class="btn btn-ghost" aria-disabled="true" style="cursor:default">Download coming soon</span>
+</div>
+</section>
 </main>
-<footer><div class="wrap footer-inner"><span class="footer-brand">EDITH</span><span>Made independently, with curiosity and a lot of iteration.</span><span>Personal project · In active development</span></div></footer>
+<footer>© 2026 EDITH · An independent project by Divyansh</footer>
 </body>
 </html>
