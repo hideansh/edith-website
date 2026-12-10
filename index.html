@@ -34,7 +34,14 @@ h1 span{background:linear-gradient(90deg,#7c5cff,#3b82ff);-webkit-background-cli
 .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:22px;transition:.2s}
-.card:hover{border-color:#34344e;transform:translateY(-2px)}
+.card:hover{border-color:#5b4b91;transform:translateY(-4px);box-shadow:0 14px 34px #0005,0 0 24px #7653e81a}
+.guide-grid{grid-template-columns:repeat(2,1fr);gap:16px}
+.guide-card{position:relative;min-height:190px;padding:26px 24px 24px;background:linear-gradient(145deg,#171724,#11111a);overflow:hidden}
+.guide-card:after{content:"";position:absolute;width:130px;height:130px;right:-60px;top:-65px;border-radius:50%;background:#7959ff12;filter:blur(5px)}
+.guide-number{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;margin-bottom:16px;border-radius:11px;background:linear-gradient(135deg,#7c5cff33,#3b82ff22);border:1px solid #8b72ff55;color:#c8bcff;font-size:12px;font-weight:800;letter-spacing:.5px}
+.guide-card h3{font-size:16px;margin-bottom:9px}
+.guide-card p{font-size:14px;line-height:1.8}
+
 .card h3{font-size:15px;margin-bottom:6px}
 .card p{color:var(--muted);font-size:13.5px;line-height:1.7}
 .section{padding:66px 0;scroll-margin-top:82px}
@@ -49,8 +56,8 @@ h1 span{background:linear-gradient(90deg,#7c5cff,#3b82ff);-webkit-background-cli
 .status{display:inline-block;border:1px solid #7c5cff55;background:#7c5cff12;color:#c6baff;border-radius:100px;padding:6px 12px;font-size:12px;font-weight:600;margin-bottom:12px}
 footer{color:var(--muted);text-align:center;padding:40px 24px;font-size:12px;border-top:1px solid rgba(255,255,255,.04)}
 @media(max-width:800px){h1{font-size:48px}.grid{grid-template-columns:1fr 1fr}.nav{flex-wrap:wrap;justify-content:center;gap:12px}.navlinks{order:3;width:100%;justify-content:flex-start;overflow-x:auto;padding:5px 0 8px;gap:22px;scrollbar-width:none}.navlinks::-webkit-scrollbar{display:none}.navlinks a{flex:0 0 auto}.nav-cta{margin-left:auto}}
-@media(max-width:560px){header{padding:28px 16px 58px}.nav{padding:10px 16px;justify-content:space-between}.brand{font-size:15px}.nav-cta{font-size:11px;padding:7px 11px}.navlinks{gap:20px;font-size:12px}.wrap{padding:0 18px}.grid{grid-template-columns:1fr}.section{padding:52px 0}.section h2{font-size:24px}h1{font-size:44px}.tag{font-size:15px}.download-box{padding:28px 18px}.logo{width:68px;height:68px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+@media(max-width:560px){.guide-grid{grid-template-columns:1fr}.guide-card{min-height:0;padding:23px}header{padding:28px 16px 58px}.nav{padding:10px 16px;justify-content:space-between}.brand{font-size:15px}.nav-cta{font-size:11px;padding:7px 11px}.navlinks{gap:20px;font-size:12px}.wrap{padding:0 18px}.grid{grid-template-columns:1fr}.section{padding:52px 0}.section h2{font-size:24px}h1{font-size:44px}.tag{font-size:15px}.download-box{padding:28px 18px}.logo{width:68px;height:68px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
@@ -68,7 +75,7 @@ footer{color:var(--muted);text-align:center;padding:40px 24px;font-size:12px;bor
 </nav>
 </div>
 <header id="home">
-<div class="logo" aria-label="EDITH logo">E</div>
+<div class="logo" role="img" aria-label="Animated purple crystal orb"><span class="crystal-core"></span><span class="crystal-glint"></span></div>
 <h1><span>EDITH</span></h1>
 <p class="tag">A personal Android voice assistant — built to make interacting with your device feel more natural.</p>
 <a href="#download" class="btn btn-main">Availability</a>
@@ -101,13 +108,16 @@ footer{color:var(--muted);text-align:center;padding:40px 24px;font-size:12px;bor
 
 <section id="guide" class="section">
 <h2>How to Use</h2>
-<p class="section-intro">The exact controls can vary by build. Here's the basic voice-assistant flow:</p>
-<div class="mono">
-1. Open the EDITH app on Android.<br>
-2. Grant microphone permission when Android asks.<br>
-3. Use the available voice-input control and speak your request.<br>
-4. EDITH processes the request and generates a response.<br>
-5. Listen to the reply through text-to-speech, when enabled.
+<p class="section-intro">Get started with EDITH on Android. Some controls depend on your app build and the permissions you have enabled.</p>
+<div class="grid guide-grid">
+<div class="card guide-card"><span class="guide-number">01</span><h3>Open EDITH</h3><p>Launch the EDITH app from your Android app screen. Keep the app open while you get familiar with its main chat and assistant controls.</p></div>
+<div class="card guide-card"><span class="guide-number">02</span><h3>Allow microphone access</h3><p>When Android asks for microphone permission, allow it if you want to speak to EDITH. If you previously denied it, enable microphone access for EDITH in your phone's app settings.</p></div>
+<div class="card guide-card"><span class="guide-number">03</span><h3>Give EDITH a request</h3><p>Use the voice-input control available in the app, wait for listening to begin, and then say what you need in a clear, natural sentence. You can also type a message in the chat when text input is available.</p></div>
+<div class="card guide-card"><span class="guide-number">04</span><h3>Wait for the response</h3><p>EDITH uses its on-device Qwen-based model to process the request and prepare an answer. Response time can vary depending on your phone and the request, so give it a moment to finish.</p></div>
+<div class="card guide-card"><span class="guide-number">05</span><h3>Listen or read</h3><p>When spoken replies are enabled, EDITH can read its response aloud using text-to-speech. You can also read the response on screen. Speech recognition and some Android services may use network services.</p></div>
+<div class="card guide-card"><span class="guide-number">06</span><h3>Use the floating controls</h3><p>When the floating control surface is active, use Pause to stop the assistant session, Mute to stop voice input while allowing supported replies to continue, or Close to dismiss the floating control.</p></div>
+<div class="card guide-card"><span class="guide-number">07</span><h3>Set up supported Android actions</h3><p>For features that require Android accessibility, open the relevant settings and enable the EDITH accessibility service only when you want to use those supported interactions. Android will show the permission and service controls.</p></div>
+<div class="card guide-card"><span class="guide-number">08</span><h3>Check diagnostics if needed</h3><p>If something is not working as expected, open the app's diagnostics or Live Logs (when available in your build) to inspect recent events and errors. These logs are intended to help troubleshoot development builds.</p></div>
 </div>
 </section>
 
